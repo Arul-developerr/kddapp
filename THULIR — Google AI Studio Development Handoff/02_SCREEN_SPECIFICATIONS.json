@@ -1,0 +1,3620 @@
+[
+  {
+    "id": 1,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "Splash screen",
+    "kind": "splash",
+    "intro": "Rooted in agriculture. Growing with technology.",
+    "items": [
+      [
+        "துளிர்",
+        "THULIR"
+      ],
+      [
+        "A better season starts here.",
+        "Learn · Buy · Grow · Sell"
+      ]
+    ],
+    "cta": "Get started",
+    "file": "001-splash-screen.html",
+    "png": "001-splash-screen.png",
+    "route": "screen/001",
+    "data": "Local session, locale",
+    "actions": "Resolve startup session; route first launch to 2, incomplete profile to 6–9, signed-in to 10; retry offline boot",
+    "acceptance": "Never strand on splash; persisted session and locale respected"
+  },
+  {
+    "id": 2,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "Language selection",
+    "kind": "choice",
+    "intro": "Choose the language you feel at home in.",
+    "items": [
+      [
+        "தமிழ்",
+        "Tamil"
+      ],
+      [
+        "English",
+        "English"
+      ]
+    ],
+    "cta": "Continue",
+    "file": "002-language-selection.html",
+    "png": "002-language-selection.png",
+    "route": "screen/002",
+    "data": "preferences.locale",
+    "actions": "Select Tamil/English; persist local choice; continue 3",
+    "acceptance": "Selected option announced; locale survives restart"
+  },
+  {
+    "id": 3,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "Welcome screen",
+    "kind": "welcome",
+    "intro": "Every seed holds a future.",
+    "items": [
+      [
+        "Find support",
+        "Discover schemes tailored to your farm"
+      ],
+      [
+        "Grow together",
+        "Learn from local farmers"
+      ],
+      [
+        "Trade with confidence",
+        "Find buyers and compare prices"
+      ]
+    ],
+    "cta": "Start your journey",
+    "file": "003-welcome-screen.html",
+    "png": "003-welcome-screen.png",
+    "route": "screen/003",
+    "data": "Static local content",
+    "actions": "Explain core features; CTA 4; retain language switch",
+    "acceptance": "Illustrations decorative; CTA opens login"
+  },
+  {
+    "id": 4,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "Phone number login",
+    "kind": "form",
+    "intro": "Sign in with your mobile number.",
+    "items": [
+      [
+        "Mobile number",
+        "+91 98765 43210"
+      ],
+      [
+        "Privacy",
+        "Your number will not be shared without consent."
+      ]
+    ],
+    "cta": "Send OTP",
+    "file": "004-phone-number-login.html",
+    "png": "004-phone-number-login.png",
+    "route": "screen/004",
+    "data": "Auth phone",
+    "actions": "Validate Indian mobile or E.164, obtain consent, send OTP; go 5",
+    "acceptance": "Invalid number and rate limit handled; no real SMS in demo"
+  },
+  {
+    "id": 5,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "OTP verification",
+    "kind": "otp",
+    "intro": "Enter the six-digit code sent to your phone.",
+    "items": [
+      [
+        "Mobile number",
+        "+91 ••••• 43210"
+      ],
+      [
+        "Resend code",
+        "Available in 00:24"
+      ]
+    ],
+    "cta": "Verify number",
+    "file": "005-otp-verification.html",
+    "png": "005-otp-verification.png",
+    "route": "screen/005",
+    "data": "Auth verification session",
+    "actions": "Verify six digits, resend after cooldown; success 6 or 10",
+    "acceptance": "Wrong/expired code recoverable; duplicate requests blocked"
+  },
+  {
+    "id": 6,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "Role selection",
+    "kind": "choice",
+    "intro": "How will you use Thulir?",
+    "items": [
+      [
+        "Farmer",
+        "Grow, buy and sell"
+      ],
+      [
+        "Mentor",
+        "Share farming knowledge"
+      ],
+      [
+        "Buyer / trader",
+        "Source local produce"
+      ],
+      [
+        "Shop owner",
+        "Update prices and stock"
+      ]
+    ],
+    "cta": "Continue",
+    "file": "006-role-selection.html",
+    "png": "006-role-selection.png",
+    "route": "screen/006",
+    "data": "users/{uid}.role",
+    "actions": "Choose farmer/mentor/buyer/shop; never admin; go 7",
+    "acceptance": "Role persisted; admin cannot self-assign"
+  },
+  {
+    "id": 7,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "Location setup",
+    "kind": "form",
+    "intro": "Find services close to your farm.",
+    "items": [
+      [
+        "State",
+        "Tamil Nadu"
+      ],
+      [
+        "District",
+        "Krishnagiri"
+      ],
+      [
+        "Village",
+        "Bargur"
+      ],
+      [
+        "Location permission",
+        "Use GPS or enter manually"
+      ]
+    ],
+    "cta": "Save location",
+    "file": "007-location-setup.html",
+    "png": "007-location-setup.png",
+    "route": "screen/007",
+    "data": "users/{uid}.location",
+    "actions": "Manual district/village or optional GPS; deny permission fallback; farmer 8, others 10/93",
+    "acceptance": "Location permission optional; coarse location saved"
+  },
+  {
+    "id": 8,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "Farm profile setup",
+    "kind": "form",
+    "intro": "Tell us about your land. You can edit this later.",
+    "items": [
+      [
+        "Farm name",
+        "Green Valley Farm"
+      ],
+      [
+        "Land size (acres)",
+        "2.5"
+      ],
+      [
+        "Land access",
+        "Owned"
+      ],
+      [
+        "Irrigation",
+        "Borewell / drip"
+      ]
+    ],
+    "cta": "Continue",
+    "file": "008-farm-profile-setup.html",
+    "png": "008-farm-profile-setup.png",
+    "route": "screen/008",
+    "data": "farms",
+    "actions": "Validate name, acres, access, irrigation; create draft; go 9",
+    "acceptance": "Positive acreage; save exactly once"
+  },
+  {
+    "id": 9,
+    "group": "Onboarding & Authentication",
+    "art": "farm",
+    "tag": "Welcome to Thulir",
+    "title": "Crop selection",
+    "kind": "choice",
+    "intro": "Choose the crops you grow or want to learn about.",
+    "items": [
+      [
+        "Paddy",
+        "Rice"
+      ],
+      [
+        "Tomato",
+        "Vegetable"
+      ],
+      [
+        "Banana",
+        "Fruit"
+      ],
+      [
+        "Coconut",
+        "Plantation"
+      ],
+      [
+        "Groundnut",
+        "Oilseed"
+      ],
+      [
+        "Sugarcane",
+        "Field crop"
+      ]
+    ],
+    "cta": "Finish setup",
+    "file": "009-crop-selection.html",
+    "png": "009-crop-selection.png",
+    "route": "screen/009",
+    "data": "farms.crops, users.interests",
+    "actions": "Multi-select crops; finish onboarding -> 10",
+    "acceptance": "At least one or skip with transparent default; restore draft"
+  },
+  {
+    "id": 10,
+    "group": "Home & Discovery",
+    "art": "farm",
+    "tag": "Your farming day",
+    "title": "Home dashboard",
+    "kind": "home",
+    "intro": "Vanakkam, Arulselvan.",
+    "items": [
+      [
+        "29°C",
+        "Partly cloudy · Bargur"
+      ],
+      [
+        "Schemes",
+        "Find government support"
+      ],
+      [
+        "Price compare",
+        "Save on farm inputs"
+      ],
+      [
+        "Marketplace",
+        "Buy and sell"
+      ],
+      [
+        "My Farm",
+        "Plan your season"
+      ],
+      [
+        "Mandi prices",
+        "Compare selling rates"
+      ],
+      [
+        "Farm services",
+        "Find local support"
+      ]
+    ],
+    "cta": "Explore all services",
+    "file": "010-home-dashboard.html",
+    "png": "010-home-dashboard.png",
+    "route": "screen/010",
+    "data": "briefs, farms, notifications, weather",
+    "actions": "Service tiles -> 15/38/23/53/66/75; top search 11, alerts 12; CTA 13",
+    "acceptance": "Dashboard personalizes; partial data failure does not block tiles"
+  },
+  {
+    "id": 11,
+    "group": "Home & Discovery",
+    "art": "farm",
+    "tag": "Your farming day",
+    "title": "Global search",
+    "kind": "search",
+    "intro": "Find anything on Thulir.",
+    "items": [
+      [
+        "Paddy seed",
+        "Recent search"
+      ],
+      [
+        "Crop insurance",
+        "Popular"
+      ],
+      [
+        "Drip irrigation",
+        "Schemes"
+      ],
+      [
+        "Tomato price",
+        "Mandi"
+      ],
+      [
+        "Tractor rental",
+        "Farm services"
+      ]
+    ],
+    "cta": "Search",
+    "file": "011-global-search.html",
+    "png": "011-global-search.png",
+    "route": "screen/011",
+    "data": "Search public catalog",
+    "actions": "Text/voice query, debounce, recent/history; results deep-link to relevant detail",
+    "acceptance": "No results and clear query work; search honors access"
+  },
+  {
+    "id": 12,
+    "group": "Home & Discovery",
+    "art": "farm",
+    "tag": "Your farming day",
+    "title": "Notifications",
+    "kind": "feed",
+    "intro": "Updates that matter to your farm.",
+    "items": [
+      [
+        "Scheme reminder",
+        "Review your saved application checklist · Today"
+      ],
+      [
+        "Price updated",
+        "Paddy seed prices changed · 2 hours ago"
+      ],
+      [
+        "New answer",
+        "A mentor replied to your question · Yesterday"
+      ],
+      [
+        "Offline sync",
+        "Your draft is saved locally"
+      ]
+    ],
+    "cta": "Mark all as read",
+    "file": "012-notifications.html",
+    "png": "012-notifications.png",
+    "route": "screen/012",
+    "data": "notifications",
+    "actions": "Open notification target; mark read/all, update unread badge",
+    "acceptance": "Opening unavailable target shows safe fallback"
+  },
+  {
+    "id": 13,
+    "group": "Home & Discovery",
+    "art": "farm",
+    "tag": "Your farming day",
+    "title": "All services",
+    "kind": "grid",
+    "intro": "Everything you need, in one place.",
+    "items": [
+      [
+        "Government schemes",
+        "landmark"
+      ],
+      [
+        "Price comparison",
+        "scale"
+      ],
+      [
+        "Market",
+        "store"
+      ],
+      [
+        "My Farm",
+        "sprout"
+      ],
+      [
+        "Weather",
+        "cloud"
+      ],
+      [
+        "Mandi",
+        "chart"
+      ],
+      [
+        "Finance",
+        "wallet"
+      ],
+      [
+        "Community",
+        "people"
+      ],
+      [
+        "Farm services",
+        "tractor"
+      ],
+      [
+        "Thulir AI",
+        "sparkle"
+      ]
+    ],
+    "cta": "Back to home",
+    "file": "013-all-services.html",
+    "png": "013-all-services.png",
+    "route": "screen/013",
+    "data": "Module route registry",
+    "actions": "Open each service; weather 60, finance 70, AI 81, community 44; home 10",
+    "acceptance": "Every tile routes correctly"
+  },
+  {
+    "id": 14,
+    "group": "Home & Discovery",
+    "art": "farm",
+    "tag": "Your farming day",
+    "title": "Daily briefing",
+    "kind": "brief",
+    "intro": "A little planning goes a long way.",
+    "items": [
+      [
+        "Weather outlook",
+        "Check the forecast before planning field work"
+      ],
+      [
+        "My Farm",
+        "Paddy field inspection"
+      ],
+      [
+        "Government schemes",
+        "2 saved schemes to review"
+      ],
+      [
+        "Market watch",
+        "Check local tomato offers"
+      ]
+    ],
+    "cta": "Open my farm",
+    "file": "014-daily-briefing.html",
+    "png": "014-daily-briefing.png",
+    "route": "screen/014",
+    "data": "Daily brief aggregation",
+    "actions": "Open relevant sources and planned activities; CTA 53",
+    "acceptance": "Stale/weather flags and empty briefing state"
+  },
+  {
+    "id": 15,
+    "group": "Government Schemes",
+    "art": "scheme",
+    "tag": "Discover support",
+    "title": "Scheme discovery",
+    "kind": "schemes",
+    "intro": "Tamil Nadu & central support for your farm.",
+    "items": [
+      [
+        "Paddy cultivation support",
+        "State · Review deadline"
+      ],
+      [
+        "Crop insurance (PMFBY)",
+        "Central · Check season"
+      ],
+      [
+        "Micro-irrigation subsidy",
+        "State · Check requirements"
+      ],
+      [
+        "PM-KISAN",
+        "Central · Verify registration"
+      ],
+      [
+        "Kisan Credit Card",
+        "Credit support · Check bank terms"
+      ]
+    ],
+    "cta": "Check my eligibility",
+    "file": "015-scheme-discovery.html",
+    "png": "015-scheme-discovery.png",
+    "route": "screen/015",
+    "data": "schemes, savedSchemes",
+    "actions": "Sort closest valid deadline; category chips, save/detail 17, filters 16, eligibility 18",
+    "acceptance": "No fabricated deadlines; filters affect list"
+  },
+  {
+    "id": 16,
+    "group": "Government Schemes",
+    "art": "scheme",
+    "tag": "Discover support",
+    "title": "Scheme filters",
+    "kind": "filters",
+    "intro": "Narrow the list to what matters.",
+    "items": [
+      [
+        "Scheme level",
+        "All · Tamil Nadu · Central"
+      ],
+      [
+        "Benefit type",
+        "Subsidy · Insurance · Credit"
+      ],
+      [
+        "Crop",
+        "Paddy · All crops"
+      ],
+      [
+        "Land size",
+        "All · Small & marginal"
+      ],
+      [
+        "Sort by",
+        "Closest deadline first"
+      ]
+    ],
+    "cta": "Show matching schemes",
+    "file": "016-scheme-filters.html",
+    "png": "016-scheme-filters.png",
+    "route": "screen/016",
+    "data": "Scheme filter state",
+    "actions": "Apply filters and sort; clear; return 15 retaining selection",
+    "acceptance": "Empty result and reset supported"
+  },
+  {
+    "id": 17,
+    "group": "Government Schemes",
+    "art": "scheme",
+    "tag": "Discover support",
+    "title": "Scheme details",
+    "kind": "detail",
+    "intro": "Micro-irrigation support",
+    "items": [
+      [
+        "Government support",
+        "Drip and sprinkler irrigation"
+      ],
+      [
+        "Who may qualify",
+        "Land and crop requirements vary by scheme"
+      ],
+      [
+        "Documents",
+        "Land records, ID, farm details"
+      ],
+      [
+        "Source",
+        "Verify current terms on the official department portal"
+      ]
+    ],
+    "cta": "Check eligibility",
+    "file": "017-scheme-details.html",
+    "png": "017-scheme-details.png",
+    "route": "screen/017",
+    "data": "schemes/{id}",
+    "actions": "Show benefits, rules, docs, source/verified date; save; 18/20",
+    "acceptance": "Missing or expired source visibly marked; external official link"
+  },
+  {
+    "id": 18,
+    "group": "Government Schemes",
+    "art": "scheme",
+    "tag": "Discover support",
+    "title": "Eligibility questionnaire",
+    "kind": "form",
+    "intro": "Answer a few questions to find relevant schemes.",
+    "items": [
+      [
+        "State",
+        "Tamil Nadu"
+      ],
+      [
+        "District",
+        "Krishnagiri"
+      ],
+      [
+        "Land size (acres)",
+        "2.5"
+      ],
+      [
+        "Ownership",
+        "Owned"
+      ],
+      [
+        "Crop",
+        "Paddy"
+      ]
+    ],
+    "cta": "Find matches",
+    "file": "018-eligibility-questionnaire.html",
+    "png": "018-eligibility-questionnaire.png",
+    "route": "screen/018",
+    "data": "farms, eligibility inputs",
+    "actions": "Pre-fill optional profile; edit land/crop/category/tenure; evaluate ->19",
+    "acceptance": "Unknown values not treated as matches"
+  },
+  {
+    "id": 19,
+    "group": "Government Schemes",
+    "art": "scheme",
+    "tag": "Discover support",
+    "title": "Eligibility results",
+    "kind": "results",
+    "intro": "Your profile matches these sample rules.",
+    "items": [
+      [
+        "Micro-irrigation support",
+        "Potential match · Land size matches"
+      ],
+      [
+        "Paddy cultivation support",
+        "Potential match · Crop matches"
+      ],
+      [
+        "Crop insurance",
+        "Needs review · Verify season and district"
+      ],
+      [
+        "KCC",
+        "Needs review · Bank assessment required"
+      ]
+    ],
+    "cta": "View document checklist",
+    "file": "019-eligibility-results.html",
+    "png": "019-eligibility-results.png",
+    "route": "screen/019",
+    "data": "Eligibility evaluation",
+    "actions": "Group potential/partial/not matched with reasons; open 17/20",
+    "acceptance": "Never promise approval; versioned rules"
+  },
+  {
+    "id": 20,
+    "group": "Government Schemes",
+    "art": "scheme",
+    "tag": "Discover support",
+    "title": "Document checklist",
+    "kind": "check",
+    "intro": "Prepare your documents before applying.",
+    "items": [
+      [
+        "Land ownership record",
+        "Ready"
+      ],
+      [
+        "Farmer identification",
+        "Ready"
+      ],
+      [
+        "Bank passbook",
+        "Needed"
+      ],
+      [
+        "Crop and land details",
+        "Needed"
+      ]
+    ],
+    "cta": "Save checklist",
+    "file": "020-document-checklist.html",
+    "png": "020-document-checklist.png",
+    "route": "screen/020",
+    "data": "users/{uid}/checklists",
+    "actions": "Toggle readiness only; save offline and sync; 22",
+    "acceptance": "No sensitive document upload; checklist persists"
+  },
+  {
+    "id": 21,
+    "group": "Government Schemes",
+    "art": "scheme",
+    "tag": "Discover support",
+    "title": "Saved schemes",
+    "kind": "list",
+    "intro": "Keep your opportunities close.",
+    "items": [
+      [
+        "Micro-irrigation support",
+        "2 of 4 documents ready"
+      ],
+      [
+        "Crop insurance",
+        "Season information needed"
+      ],
+      [
+        "PM-KISAN",
+        "Review official registration status"
+      ]
+    ],
+    "cta": "Discover more schemes",
+    "file": "021-saved-schemes.html",
+    "png": "021-saved-schemes.png",
+    "route": "screen/021",
+    "data": "users/{uid}/savedSchemes",
+    "actions": "Open 17; unsave with undo; browse 15",
+    "acceptance": "Empty state links 15; per-user access"
+  },
+  {
+    "id": 22,
+    "group": "Government Schemes",
+    "art": "scheme",
+    "tag": "Discover support",
+    "title": "Personal application tracker",
+    "kind": "timeline",
+    "intro": "Track your own application progress.",
+    "items": [
+      [
+        "Shortlisted",
+        "11 Dec · Completed"
+      ],
+      [
+        "Documents prepared",
+        "12 Dec · In progress"
+      ],
+      [
+        "Submitted to department",
+        "Not yet recorded"
+      ],
+      [
+        "Official decision",
+        "Not yet recorded"
+      ]
+    ],
+    "cta": "Update my progress",
+    "file": "022-personal-application-tracker.html",
+    "png": "022-personal-application-tracker.png",
+    "route": "screen/022",
+    "data": "users/{uid}/applications",
+    "actions": "Personal progress update; manual date/status, open checklist 20",
+    "acceptance": "Never imply agency status; timestamps retained"
+  },
+  {
+    "id": 23,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Marketplace home",
+    "kind": "market",
+    "intro": "From your field to a fair deal.",
+    "items": [
+      [
+        "Produce",
+        "Fresh local harvest"
+      ],
+      [
+        "Seeds",
+        "Quality varieties"
+      ],
+      [
+        "Cattle",
+        "Healthy livestock"
+      ],
+      [
+        "Equipment",
+        "Rent or buy machinery"
+      ],
+      [
+        "Tomatoes",
+        "₹32 / kg · Bargur"
+      ],
+      [
+        "Paddy",
+        "₹2,250 / quintal · Krishnagiri"
+      ]
+    ],
+    "cta": "Create a listing",
+    "file": "023-marketplace-home.html",
+    "png": "023-marketplace-home.png",
+    "route": "screen/023",
+    "data": "listings",
+    "actions": "Category tiles ->24–27; saved 36; own 34; create 32",
+    "acceptance": "Category and listings filter; no unverified contact leak"
+  },
+  {
+    "id": 24,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Produce listings",
+    "kind": "catalog",
+    "intro": "Fresh from local farms.",
+    "items": [
+      [
+        "Tomatoes",
+        "₹32 / kg · 80 kg · Bargur"
+      ],
+      [
+        "Paddy",
+        "₹2,250 / quintal · 12 q · Hosur"
+      ],
+      [
+        "Bananas",
+        "₹28 / kg · 120 kg · Denkanikottai"
+      ],
+      [
+        "Groundnuts",
+        "₹61 / kg · 50 kg · Krishnagiri"
+      ]
+    ],
+    "cta": "Filter produce",
+    "file": "024-produce-listings.html",
+    "png": "024-produce-listings.png",
+    "route": "screen/024",
+    "data": "listings[type=produce]",
+    "actions": "Search crop/quantity/location/price; filter; open 28",
+    "acceptance": "Pagination and stale availability"
+  },
+  {
+    "id": 25,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Seed listings",
+    "kind": "catalog",
+    "intro": "Find the right variety for your field.",
+    "items": [
+      [
+        "Paddy CO 51",
+        "₹85 / kg · 110 days"
+      ],
+      [
+        "Groundnut TMV 7",
+        "₹118 / kg · 100 days"
+      ],
+      [
+        "Tomato hybrid",
+        "₹340 / packet · 10 g"
+      ],
+      [
+        "Maize seed",
+        "₹220 / kg · 4 kg pack"
+      ]
+    ],
+    "cta": "Compare seed varieties",
+    "file": "025-seed-listings.html",
+    "png": "025-seed-listings.png",
+    "route": "screen/025",
+    "data": "listings[type=seed]",
+    "actions": "Filter crop/variety/duration; detail 29; compare local selections",
+    "acceptance": "Comparable unit/labeled variety; no yield guarantee"
+  },
+  {
+    "id": 26,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Cattle listings",
+    "kind": "catalog",
+    "intro": "Discover livestock from local sellers.",
+    "items": [
+      [
+        "Jersey cross cow",
+        "₹54,000 · 4 years · 8 L/day reported"
+      ],
+      [
+        "Gir cow",
+        "₹72,000 · 5 years"
+      ],
+      [
+        "Heifer",
+        "₹35,000 · 18 months"
+      ],
+      [
+        "Calf",
+        "₹18,000 · 8 months"
+      ]
+    ],
+    "cta": "Filter livestock",
+    "file": "026-cattle-listings.html",
+    "png": "026-cattle-listings.png",
+    "route": "screen/026",
+    "data": "listings[type=cattle]",
+    "actions": "Filter breed/age/price; open 30",
+    "acceptance": "Health claim identified as seller-provided"
+  },
+  {
+    "id": 27,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Equipment listings",
+    "kind": "catalog",
+    "intro": "Find the machine you need.",
+    "items": [
+      [
+        "45 HP tractor",
+        "₹850 / hour · 4 km"
+      ],
+      [
+        "Power tiller",
+        "₹1,200 / day · 7 km"
+      ],
+      [
+        "Sprayer",
+        "₹350 / day · 3 km"
+      ],
+      [
+        "Harvest machine",
+        "Contact for quote · 12 km"
+      ]
+    ],
+    "cta": "Filter equipment",
+    "file": "027-equipment-listings.html",
+    "png": "027-equipment-listings.png",
+    "route": "screen/027",
+    "data": "listings[type=equipment]",
+    "actions": "Filter type/rate/availability; open 31",
+    "acceptance": "Rate basis shown; unavailable state"
+  },
+  {
+    "id": 28,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Produce details",
+    "kind": "product",
+    "intro": "Fresh farm tomatoes",
+    "items": [
+      [
+        "₹32 / kg",
+        "80 kg available"
+      ],
+      [
+        "Harvest date",
+        "10 Dec · Grade A (seller reported)"
+      ],
+      [
+        "Location",
+        "Bargur · 4 km"
+      ],
+      [
+        "Seller",
+        "Muthu · Verification pending"
+      ],
+      [
+        "Safety",
+        "Inspect produce before paying."
+      ]
+    ],
+    "cta": "Contact seller",
+    "file": "028-produce-details.html",
+    "png": "028-produce-details.png",
+    "route": "screen/028",
+    "data": "listings/{id}, offers",
+    "actions": "View quantity/unit/quality; request contact or chat 52; make offer 35",
+    "acceptance": "Unavailable listing disallows new offer"
+  },
+  {
+    "id": 29,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Seed details",
+    "kind": "product",
+    "intro": "Paddy CO 51",
+    "items": [
+      [
+        "₹85 / kg",
+        "25 kg pack · Seller reported"
+      ],
+      [
+        "Variety duration",
+        "Approx. 110 days"
+      ],
+      [
+        "Seller",
+        "Green Agro Seeds"
+      ],
+      [
+        "Stock",
+        "Confirm availability"
+      ],
+      [
+        "Safety",
+        "Check certification and suitability locally."
+      ]
+    ],
+    "cta": "Ask seed supplier",
+    "file": "029-seed-details.html",
+    "png": "029-seed-details.png",
+    "route": "screen/029",
+    "data": "listings/{id}",
+    "actions": "View variety, provenance, unit; contact 52/37",
+    "acceptance": "Seller-claimed germination/yield not guaranteed"
+  },
+  {
+    "id": 30,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Cattle details",
+    "kind": "product",
+    "intro": "Jersey cross cow",
+    "items": [
+      [
+        "₹54,000",
+        "Negotiable · Seller reported"
+      ],
+      [
+        "Age / milk yield",
+        "4 years · 8 L/day reported"
+      ],
+      [
+        "Health record",
+        "Not provided"
+      ],
+      [
+        "Location",
+        "Krishnagiri"
+      ],
+      [
+        "Safety",
+        "Arrange veterinary inspection before purchase."
+      ]
+    ],
+    "cta": "Chat with seller",
+    "file": "030-cattle-details.html",
+    "png": "030-cattle-details.png",
+    "route": "screen/030",
+    "data": "listings/{id}",
+    "actions": "Show images/breed age milk/health claims; chat 52",
+    "acceptance": "No sensitive owner details without consent"
+  },
+  {
+    "id": 31,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Equipment details",
+    "kind": "product",
+    "intro": "45 HP tractor",
+    "items": [
+      [
+        "₹850 / hour",
+        "Operator included (seller reported)"
+      ],
+      [
+        "Availability",
+        "Weekdays · Confirm date"
+      ],
+      [
+        "Location",
+        "Bargur · 4 km"
+      ],
+      [
+        "Owner",
+        "Ravi"
+      ],
+      [
+        "Safety",
+        "Confirm rates, operator and travel charges."
+      ]
+    ],
+    "cta": "Request availability",
+    "file": "031-equipment-details.html",
+    "png": "031-equipment-details.png",
+    "route": "screen/031",
+    "data": "listings/{id}",
+    "actions": "Equipment specs/rate availability; request through chat 52 or 76",
+    "acceptance": "Validate date and rate unit"
+  },
+  {
+    "id": 32,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Create listing",
+    "kind": "form",
+    "intro": "Tell buyers what you are offering.",
+    "items": [
+      [
+        "Category",
+        "Produce"
+      ],
+      [
+        "Crop name",
+        "Tomato"
+      ],
+      [
+        "Quantity (kg)",
+        "80"
+      ],
+      [
+        "Price (₹ / kg)",
+        "32"
+      ],
+      [
+        "Pickup location",
+        "Bargur"
+      ],
+      [
+        "Photos",
+        "Add up to 5 clear photos"
+      ]
+    ],
+    "cta": "Preview listing",
+    "file": "032-create-listing.html",
+    "png": "032-create-listing.png",
+    "route": "screen/032",
+    "data": "listingDrafts, uploads",
+    "actions": "Type-specific form, image picker, price/quantity/unit; local save; preview 33",
+    "acceptance": "Offline draft survives restart; invalid media rejected"
+  },
+  {
+    "id": 33,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Listing preview",
+    "kind": "product",
+    "intro": "Check before you publish.",
+    "items": [
+      [
+        "Fresh tomatoes",
+        "₹32 / kg · 80 kg"
+      ],
+      [
+        "Pickup",
+        "Bargur"
+      ],
+      [
+        "Photos",
+        "1 photo attached"
+      ],
+      [
+        "Contact preference",
+        "In-app chat only"
+      ],
+      [
+        "Visibility",
+        "Nearby buyers"
+      ]
+    ],
+    "cta": "Publish listing",
+    "file": "033-listing-preview.html",
+    "png": "033-listing-preview.png",
+    "route": "screen/033",
+    "data": "listingDrafts",
+    "actions": "Review exact payload; edit 32; publish via backend ->34",
+    "acceptance": "Idempotent publish; no duplicate listing"
+  },
+  {
+    "id": 34,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "My listings",
+    "kind": "list",
+    "intro": "Manage what you have posted.",
+    "items": [
+      [
+        "Tomatoes",
+        "Published · 3 enquiries"
+      ],
+      [
+        "Paddy",
+        "Draft · Not published"
+      ],
+      [
+        "Banana",
+        "Sold · Archived"
+      ]
+    ],
+    "cta": "Create another listing",
+    "file": "034-my-listings.html",
+    "png": "034-my-listings.png",
+    "route": "screen/034",
+    "data": "listings owner query",
+    "actions": "Edit 32, pause/mark sold, delete confirmation; view offers 35",
+    "acceptance": "Only owner changes; status visible"
+  },
+  {
+    "id": 35,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Buyer offers",
+    "kind": "offers",
+    "intro": "Compare offers before accepting.",
+    "items": [
+      [
+        "Local retailer",
+        "₹33 / kg · 80 kg · Pickup offered"
+      ],
+      [
+        "Hosur wholesaler",
+        "₹35 / kg · 80 kg · Delivery required"
+      ],
+      [
+        "Neighbourhood buyer",
+        "₹31 / kg · 40 kg · Pickup"
+      ]
+    ],
+    "cta": "Compare net revenue",
+    "file": "035-buyer-offers.html",
+    "png": "035-buyer-offers.png",
+    "route": "screen/035",
+    "data": "offers, trades",
+    "actions": "Accept/reject/counter with transaction-safe transitions; 69 compare",
+    "acceptance": "Only authorized party can act; no payment claim"
+  },
+  {
+    "id": 36,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Saved listings",
+    "kind": "list",
+    "intro": "Your shortlist for later.",
+    "items": [
+      [
+        "Paddy CO 51",
+        "₹85 / kg · Seed supplier"
+      ],
+      [
+        "45 HP tractor",
+        "₹850 / hour · Equipment"
+      ],
+      [
+        "Jersey cross cow",
+        "₹54,000 · Livestock"
+      ]
+    ],
+    "cta": "Browse marketplace",
+    "file": "036-saved-listings.html",
+    "png": "036-saved-listings.png",
+    "route": "screen/036",
+    "data": "users/{uid}/savedListings",
+    "actions": "Open detail by type; unsave, browse 23",
+    "acceptance": "Removed/unavailable item handled"
+  },
+  {
+    "id": 37,
+    "group": "Marketplace",
+    "art": "market",
+    "tag": "Local farm trade",
+    "title": "Seller profile",
+    "kind": "profile",
+    "intro": "Muthu · Bargur farmer",
+    "items": [
+      [
+        "Verification",
+        "Pending review"
+      ],
+      [
+        "Member since",
+        "November 2026"
+      ],
+      [
+        "Listings",
+        "3 active · 2 archived"
+      ],
+      [
+        "Contact",
+        "Consent required"
+      ],
+      [
+        "Report profile",
+        "Report suspicious activity"
+      ]
+    ],
+    "cta": "Message seller",
+    "file": "037-seller-profile.html",
+    "png": "037-seller-profile.png",
+    "route": "screen/037",
+    "data": "publicProfiles,reviews",
+    "actions": "Show badge, consented contact, verified review; chat 52, report/block",
+    "acceptance": "Private profile fields absent"
+  },
+  {
+    "id": 38,
+    "group": "Price Comparison",
+    "art": "shop",
+    "tag": "Spend wisely",
+    "title": "Price comparison home",
+    "kind": "hero",
+    "intro": "Same product. Better value.",
+    "items": [
+      [
+        "Paddy seed CO 51",
+        "Compare per kg"
+      ],
+      [
+        "Organic neem oil",
+        "Compare 1 L packs"
+      ],
+      [
+        "Urea (46% N)",
+        "Compare 45 kg packs"
+      ],
+      [
+        "Recently viewed",
+        "Seed pack prices · 3 shops"
+      ]
+    ],
+    "cta": "Search products",
+    "file": "038-price-comparison-home.html",
+    "png": "038-price-comparison-home.png",
+    "route": "screen/038",
+    "data": "products, shops",
+    "actions": "Search normalized catalog; popular queries ->39",
+    "acceptance": "Manual location fallback; clear search"
+  },
+  {
+    "id": 39,
+    "group": "Price Comparison",
+    "art": "shop",
+    "tag": "Spend wisely",
+    "title": "Product search results",
+    "kind": "search",
+    "intro": "Find exact products and pack sizes.",
+    "items": [
+      [
+        "Neem oil 1 L",
+        "3 shops · From ₹410"
+      ],
+      [
+        "Neem oil 500 ml",
+        "2 shops · From ₹225"
+      ],
+      [
+        "Paddy CO 51 25 kg",
+        "3 shops · From ₹2,125"
+      ],
+      [
+        "Paddy CO 51 5 kg",
+        "2 shops · From ₹450"
+      ]
+    ],
+    "cta": "Compare selected product",
+    "file": "039-product-search-results.html",
+    "png": "039-product-search-results.png",
+    "route": "screen/039",
+    "data": "products",
+    "actions": "Select product/SKU and pack unit; open 40",
+    "acceptance": "Comparable units and no mixed pack sizes"
+  },
+  {
+    "id": 40,
+    "group": "Price Comparison",
+    "art": "shop",
+    "tag": "Spend wisely",
+    "title": "Shop comparison",
+    "kind": "compare",
+    "intro": "Neem oil · 1 L (illustrative)",
+    "items": [
+      [
+        "Green Agro",
+        "₹410 · 6 km · Updated today"
+      ],
+      [
+        "Bargur Agro Centre",
+        "₹425 · 2 km · Updated yesterday"
+      ],
+      [
+        "Farm Supplies",
+        "₹395 · 15 km · Price outdated"
+      ]
+    ],
+    "cta": "Calculate true cost",
+    "file": "040-shop-comparison.html",
+    "png": "040-shop-comparison.png",
+    "route": "screen/040",
+    "data": "prices, shops",
+    "actions": "Rank price/distance, filter radius, stale label; 41/42/43",
+    "acceptance": "Unknown distance not zero; price timestamp"
+  },
+  {
+    "id": 41,
+    "group": "Price Comparison",
+    "art": "shop",
+    "tag": "Spend wisely",
+    "title": "Product price history",
+    "kind": "chart",
+    "intro": "Neem oil · 1 L",
+    "items": [
+      [
+        "₹410",
+        "Latest sample price"
+      ],
+      [
+        "₹455",
+        "30-day high"
+      ],
+      [
+        "₹395",
+        "30-day low"
+      ],
+      [
+        "Updates",
+        "Seller-reported · confirm before buying"
+      ]
+    ],
+    "cta": "Compare nearby shops",
+    "file": "041-product-price-history.html",
+    "png": "041-product-price-history.png",
+    "route": "screen/041",
+    "data": "priceHistory",
+    "actions": "Select date range, chart/table, compare 40",
+    "acceptance": "Missing data gaps, no invented trend"
+  },
+  {
+    "id": 42,
+    "group": "Price Comparison",
+    "art": "shop",
+    "tag": "Spend wisely",
+    "title": "Shop details",
+    "kind": "profile",
+    "intro": "Green Agro Centre",
+    "items": [
+      [
+        "Location",
+        "Bargur · 6 km"
+      ],
+      [
+        "Verification",
+        "Pending"
+      ],
+      [
+        "Opening hours",
+        "Confirm with owner"
+      ],
+      [
+        "Price updated",
+        "Today (demo)"
+      ],
+      [
+        "Products",
+        "Seeds · Fertilizer · Crop inputs"
+      ]
+    ],
+    "cta": "Ask about stock",
+    "file": "042-shop-details.html",
+    "png": "042-shop-details.png",
+    "route": "screen/042",
+    "data": "shops, prices",
+    "actions": "Display verified shop, stock timestamp; contact via 52/consented call",
+    "acceptance": "Permission and stale stock handled"
+  },
+  {
+    "id": 43,
+    "group": "Price Comparison",
+    "art": "shop",
+    "tag": "Spend wisely",
+    "title": "True cost calculator",
+    "kind": "calc",
+    "intro": "A lower shelf price is not always cheaper.",
+    "items": [
+      [
+        "Product price",
+        "410"
+      ],
+      [
+        "Quantity",
+        "2"
+      ],
+      [
+        "Travel cost",
+        "60"
+      ],
+      [
+        "Other charges",
+        "0"
+      ]
+    ],
+    "cta": "Calculate total",
+    "file": "043-true-cost-calculator.html",
+    "png": "043-true-cost-calculator.png",
+    "route": "screen/043",
+    "data": "Calculator local",
+    "actions": "Validate qty, price, travel, other cost; total and breakdown",
+    "acceptance": "Exact integer paise; zero/negative invalid where applicable"
+  },
+  {
+    "id": 44,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Community feed",
+    "kind": "community",
+    "intro": "Good knowledge grows when shared.",
+    "items": [
+      [
+        "Ravi · Paddy group",
+        "When should I start planning my nursery?"
+      ],
+      [
+        "Meena · Tomato group",
+        "Sharing my field observation from this week."
+      ],
+      [
+        "Selvi · Banana group",
+        "Any recommendations for local seed suppliers?"
+      ]
+    ],
+    "cta": "Ask a question",
+    "file": "044-community-feed.html",
+    "png": "044-community-feed.png",
+    "route": "screen/044",
+    "data": "posts, groups",
+    "actions": "Feed sorted paginated; open 48, groups 45, create 47, report",
+    "acceptance": "Moderation and empty state"
+  },
+  {
+    "id": 45,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Crop groups",
+    "kind": "grid",
+    "intro": "Find farmers growing the same crop.",
+    "items": [
+      [
+        "Paddy",
+        "1.2k demo members"
+      ],
+      [
+        "Tomato",
+        "860 demo members"
+      ],
+      [
+        "Banana",
+        "530 demo members"
+      ],
+      [
+        "Coconut",
+        "420 demo members"
+      ],
+      [
+        "Groundnut",
+        "320 demo members"
+      ],
+      [
+        "Sugarcane",
+        "290 demo members"
+      ]
+    ],
+    "cta": "Join a group",
+    "file": "045-crop-groups.html",
+    "png": "045-crop-groups.png",
+    "route": "screen/045",
+    "data": "groups,memberships",
+    "actions": "Browse and join/leave; open 46",
+    "acceptance": "Join idempotent; membership persists"
+  },
+  {
+    "id": 46,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Group details",
+    "kind": "community",
+    "intro": "Paddy growers · Krishnagiri",
+    "items": [
+      [
+        "Pinned guide",
+        "Discuss local practices and ask mentors"
+      ],
+      [
+        "Ravi",
+        "How do you record nursery costs?"
+      ],
+      [
+        "Muthu",
+        "Sharing photos of our field preparation"
+      ],
+      [
+        "Meena",
+        "Looking for seed variety experiences"
+      ]
+    ],
+    "cta": "Create post",
+    "file": "046-group-details.html",
+    "png": "046-group-details.png",
+    "route": "screen/046",
+    "data": "posts by group",
+    "actions": "Filter posts; 47/48; leave group",
+    "acceptance": "Only membership-permitted write"
+  },
+  {
+    "id": 47,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Create post",
+    "kind": "form",
+    "intro": "Share a question or farming experience.",
+    "items": [
+      [
+        "Crop group",
+        "Paddy"
+      ],
+      [
+        "Post title",
+        "Nursery planning question"
+      ],
+      [
+        "Description",
+        "Write your question or experience…"
+      ],
+      [
+        "Photo",
+        "Optional"
+      ],
+      [
+        "Privacy",
+        "Group members can see this post"
+      ]
+    ],
+    "cta": "Post question",
+    "file": "047-create-post.html",
+    "png": "047-create-post.png",
+    "route": "screen/047",
+    "data": "postDrafts, posts",
+    "actions": "Enter title/body/group/image; publish ->48",
+    "acceptance": "Retry preserves draft; sanitization"
+  },
+  {
+    "id": 48,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Question details",
+    "kind": "thread",
+    "intro": "How do I plan my paddy nursery?",
+    "items": [
+      [
+        "Ravi · 2 hours ago",
+        "I am starting paddy this season. What should I ask my local agricultural officer?"
+      ],
+      [
+        "Meena · Mentor",
+        "Start by confirming local variety and recommended sowing dates with your officer."
+      ],
+      [
+        "Muthu",
+        "Check seed certification and keep your cost records."
+      ]
+    ],
+    "cta": "Write an answer",
+    "file": "048-question-details.html",
+    "png": "048-question-details.png",
+    "route": "screen/048",
+    "data": "posts/{id}/answers",
+    "actions": "Read and add answer; helpful toggle; report",
+    "acceptance": "One helpful vote per user; blocked user hidden"
+  },
+  {
+    "id": 49,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Mentor discovery",
+    "kind": "list",
+    "intro": "Find someone who knows your crop.",
+    "items": [
+      [
+        "Meena · Paddy",
+        "12 years experience · Krishnagiri"
+      ],
+      [
+        "Selvi · Banana",
+        "8 years experience · Hosur"
+      ],
+      [
+        "Ravi · Tomato",
+        "10 years experience · Bargur"
+      ]
+    ],
+    "cta": "Filter mentors",
+    "file": "049-mentor-discovery.html",
+    "png": "049-mentor-discovery.png",
+    "route": "screen/049",
+    "data": "publicProfiles mentors",
+    "actions": "Filter crop/language/district; 50",
+    "acceptance": "Verified badge authoritative"
+  },
+  {
+    "id": 50,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Mentor profile",
+    "kind": "profile",
+    "intro": "Meena · Paddy mentor",
+    "items": [
+      [
+        "Experience",
+        "12 years (self-reported)"
+      ],
+      [
+        "Location",
+        "Krishnagiri"
+      ],
+      [
+        "Crops",
+        "Paddy · Groundnut"
+      ],
+      [
+        "Verification",
+        "Pending"
+      ],
+      [
+        "Languages",
+        "Tamil · English"
+      ]
+    ],
+    "cta": "Request guidance",
+    "file": "050-mentor-profile.html",
+    "png": "050-mentor-profile.png",
+    "route": "screen/050",
+    "data": "publicProfiles, reviews",
+    "actions": "Mentor expertise, consented guidance request ->52",
+    "acceptance": "No implied professional credential except verified"
+  },
+  {
+    "id": 51,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Messages",
+    "kind": "list",
+    "intro": "Your conversations.",
+    "items": [
+      [
+        "Meena",
+        "I'll share the checklist · 10:42"
+      ],
+      [
+        "Green Agro",
+        "Please confirm the pack size · Yesterday"
+      ],
+      [
+        "Muthu",
+        "Is the harvest ready? · Yesterday"
+      ]
+    ],
+    "cta": "Start conversation",
+    "file": "051-messages.html",
+    "png": "051-messages.png",
+    "route": "screen/051",
+    "data": "chats",
+    "actions": "List participant-only conversations; open 52",
+    "acceptance": "Unread count, last message; blocked hidden"
+  },
+  {
+    "id": 52,
+    "group": "Community",
+    "art": "people",
+    "tag": "Grow together",
+    "title": "Private chat",
+    "kind": "chat",
+    "intro": "Meena · Mentor",
+    "items": [
+      [
+        "Them",
+        "Vanakkam! How can I help?"
+      ],
+      [
+        "You",
+        "I am planning paddy this season."
+      ],
+      [
+        "Them",
+        "Let's start with your field size and local sowing window."
+      ],
+      [
+        "You",
+        "Thank you, I will check with the officer."
+      ]
+    ],
+    "cta": "Send message",
+    "file": "052-private-chat.html",
+    "png": "052-private-chat.png",
+    "route": "screen/052",
+    "data": "chats/{id}/messages",
+    "actions": "Text/image, optimistic pending, retry, block/report",
+    "acceptance": "Participant access only; server timestamp and idempotency"
+  },
+  {
+    "id": 53,
+    "group": "My Farm",
+    "art": "diorama",
+    "tag": "Your land, your season",
+    "title": "Farm overview",
+    "kind": "farmdash",
+    "intro": "Green Valley Farm",
+    "items": [
+      [
+        "2.5 acres",
+        "Paddy · Season in progress"
+      ],
+      [
+        "Field A",
+        "1.5 acres · Nursery planning"
+      ],
+      [
+        "Field B",
+        "1 acre · Preparing land"
+      ],
+      [
+        "Next activity",
+        "Confirm seed variety"
+      ],
+      [
+        "Expenses",
+        "₹8,450 recorded"
+      ]
+    ],
+    "cta": "View crop calendar",
+    "file": "053-farm-overview.html",
+    "png": "053-farm-overview.png",
+    "route": "screen/053",
+    "data": "farms,seasons,activities",
+    "actions": "Select farm; add 54, detail 55, calendar 56/planner 57",
+    "acceptance": "No farm welcome state; real season progress"
+  },
+  {
+    "id": 54,
+    "group": "My Farm",
+    "art": "diorama",
+    "tag": "Your land, your season",
+    "title": "Add farm",
+    "kind": "form",
+    "intro": "Create a new farm workspace.",
+    "items": [
+      [
+        "Farm name",
+        "Green Valley Farm"
+      ],
+      [
+        "Area (acres)",
+        "2.5"
+      ],
+      [
+        "District",
+        "Krishnagiri"
+      ],
+      [
+        "Crop",
+        "Paddy"
+      ],
+      [
+        "Sowing date",
+        "Select date"
+      ]
+    ],
+    "cta": "Add farm",
+    "file": "054-add-farm.html",
+    "png": "054-add-farm.png",
+    "route": "screen/054",
+    "data": "farms",
+    "actions": "Validate and save additional farm ->53",
+    "acceptance": "Owner only; local draft"
+  },
+  {
+    "id": 55,
+    "group": "My Farm",
+    "art": "diorama",
+    "tag": "Your land, your season",
+    "title": "Farm details",
+    "kind": "detail",
+    "intro": "Green Valley Farm",
+    "items": [
+      [
+        "2.5 acres",
+        "Paddy · Owned"
+      ],
+      [
+        "Irrigation",
+        "Borewell / drip"
+      ],
+      [
+        "Season",
+        "Samba (sample)"
+      ],
+      [
+        "Field A",
+        "1.5 acres"
+      ],
+      [
+        "Field B",
+        "1 acre"
+      ]
+    ],
+    "cta": "Edit farm details",
+    "file": "055-farm-details.html",
+    "png": "055-farm-details.png",
+    "route": "screen/055",
+    "data": "farms,seasons",
+    "actions": "View/edit farm through 54 edit mode; open 56/59",
+    "acceptance": "Correct farm selected, ownership checked"
+  },
+  {
+    "id": 56,
+    "group": "My Farm",
+    "art": "diorama",
+    "tag": "Your land, your season",
+    "title": "Crop calendar",
+    "kind": "timeline",
+    "intro": "Paddy cultivation plan",
+    "items": [
+      [
+        "Land preparation",
+        "Week 1 · Completed"
+      ],
+      [
+        "Nursery planning",
+        "Week 2 · In progress"
+      ],
+      [
+        "Transplanting",
+        "Week 3 · Planned"
+      ],
+      [
+        "Field monitoring",
+        "Weeks 4–12 · Planned"
+      ],
+      [
+        "Harvest",
+        "Confirm local crop maturity"
+      ]
+    ],
+    "cta": "Add activity",
+    "file": "056-crop-calendar.html",
+    "png": "056-crop-calendar.png",
+    "route": "screen/056",
+    "data": "cropGuides,activities",
+    "actions": "Timeline by season; add 58; link 57/63",
+    "acceptance": "Dates adapt to planting date; guidance caveat"
+  },
+  {
+    "id": 57,
+    "group": "My Farm",
+    "art": "diorama",
+    "tag": "Your land, your season",
+    "title": "Activity planner",
+    "kind": "calendar",
+    "intro": "December 2026",
+    "items": [
+      [
+        "11 Dec",
+        "Field inspection"
+      ],
+      [
+        "13 Dec",
+        "Seed supplier call"
+      ],
+      [
+        "16 Dec",
+        "Record expenses"
+      ],
+      [
+        "19 Dec",
+        "Review scheme documents"
+      ]
+    ],
+    "cta": "Add activity",
+    "file": "057-activity-planner.html",
+    "png": "057-activity-planner.png",
+    "route": "screen/057",
+    "data": "activities",
+    "actions": "Calendar month, select day, view/edit activity 58",
+    "acceptance": "Time zone Asia/Kolkata; month boundary tests"
+  },
+  {
+    "id": 58,
+    "group": "My Farm",
+    "art": "diorama",
+    "tag": "Your land, your season",
+    "title": "Add farm activity",
+    "kind": "form",
+    "intro": "Keep a clear record of today's work.",
+    "items": [
+      [
+        "Activity",
+        "Field inspection"
+      ],
+      [
+        "Farm",
+        "Green Valley Farm"
+      ],
+      [
+        "Date",
+        "11 Dec 2026"
+      ],
+      [
+        "Notes",
+        "Record observations"
+      ],
+      [
+        "Reminder",
+        "Optional"
+      ]
+    ],
+    "cta": "Save activity",
+    "file": "058-add-farm-activity.html",
+    "png": "058-add-farm-activity.png",
+    "route": "screen/058",
+    "data": "activities",
+    "actions": "Title/type/date/status; save/edit/cancel ->57",
+    "acceptance": "Valid date; reminders consented"
+  },
+  {
+    "id": 59,
+    "group": "My Farm",
+    "art": "diorama",
+    "tag": "Your land, your season",
+    "title": "Harvest planning",
+    "kind": "form",
+    "intro": "Plan your harvest and sales.",
+    "items": [
+      [
+        "Crop",
+        "Paddy"
+      ],
+      [
+        "Estimated quantity (quintals)",
+        "20"
+      ],
+      [
+        "Target harvest date",
+        "Select date"
+      ],
+      [
+        "Buyer preference",
+        "Compare mandi and direct buyers"
+      ],
+      [
+        "Storage",
+        "Confirm available space"
+      ]
+    ],
+    "cta": "Compare selling options",
+    "file": "059-harvest-planning.html",
+    "png": "059-harvest-planning.png",
+    "route": "screen/059",
+    "data": "harvestPlan",
+    "actions": "Estimate quantity, date, transport costs; 69",
+    "acceptance": "Clearly estimated; preserve units"
+  },
+  {
+    "id": 60,
+    "group": "Weather & Advisory",
+    "art": "rain",
+    "tag": "Plan around the sky",
+    "title": "Weather dashboard",
+    "kind": "weather",
+    "intro": "Bargur · Sample forecast",
+    "items": [
+      [
+        "29°C",
+        "Partly cloudy"
+      ],
+      [
+        "Rain chance",
+        "40% · Illustrative"
+      ],
+      [
+        "Humidity",
+        "68%"
+      ],
+      [
+        "Wind",
+        "11 km/h"
+      ],
+      [
+        "Farm note",
+        "Confirm live local conditions before field work."
+      ]
+    ],
+    "cta": "View detailed forecast",
+    "file": "060-weather-dashboard.html",
+    "png": "060-weather-dashboard.png",
+    "route": "screen/060",
+    "data": "weatherSnapshots",
+    "actions": "Current local forecast/cache; refresh; 61/62",
+    "acceptance": "Unavailable/stale timestamp; not safety guarantee"
+  },
+  {
+    "id": 61,
+    "group": "Weather & Advisory",
+    "art": "rain",
+    "tag": "Plan around the sky",
+    "title": "Detailed forecast",
+    "kind": "weather",
+    "intro": "7-day outlook · Demo",
+    "items": [
+      [
+        "Today",
+        "29° / 22° · Cloudy"
+      ],
+      [
+        "Sat",
+        "28° / 21° · Rain"
+      ],
+      [
+        "Sun",
+        "30° / 22° · Sunny"
+      ],
+      [
+        "Mon",
+        "29° / 22° · Cloudy"
+      ],
+      [
+        "Tue",
+        "28° / 21° · Showers"
+      ],
+      [
+        "Wed",
+        "30° / 22° · Sunny"
+      ],
+      [
+        "Thu",
+        "31° / 23° · Sunny"
+      ]
+    ],
+    "cta": "View alerts",
+    "file": "061-detailed-forecast.html",
+    "png": "061-detailed-forecast.png",
+    "route": "screen/061",
+    "data": "weatherSnapshots",
+    "actions": "Hourly/daily forecast, rain probability, source; 62",
+    "acceptance": "Timezone/unit correct; no fabricated forecast"
+  },
+  {
+    "id": 62,
+    "group": "Weather & Advisory",
+    "art": "rain",
+    "tag": "Plan around the sky",
+    "title": "Weather alerts",
+    "kind": "feed",
+    "intro": "Stay informed about local conditions.",
+    "items": [
+      [
+        "Rain watch",
+        "Sample forecast indicates possible showers"
+      ],
+      [
+        "Wind outlook",
+        "Check local wind before spraying"
+      ],
+      [
+        "Heat outlook",
+        "Plan work with access to shade and water"
+      ]
+    ],
+    "cta": "Manage alerts",
+    "file": "062-weather-alerts.html",
+    "png": "062-weather-alerts.png",
+    "route": "screen/062",
+    "data": "weatherAlerts, preferences",
+    "actions": "Show severity/source/time; alert settings 89",
+    "acceptance": "Expired alerts removed or labeled"
+  },
+  {
+    "id": 63,
+    "group": "Weather & Advisory",
+    "art": "rain",
+    "tag": "Plan around the sky",
+    "title": "Crop guide",
+    "kind": "timeline",
+    "intro": "Paddy · Seasonal planning",
+    "items": [
+      [
+        "Prepare land",
+        "Consult local soil and water guidance"
+      ],
+      [
+        "Choose variety",
+        "Check season and certified seed"
+      ],
+      [
+        "Establish crop",
+        "Follow local agricultural guidance"
+      ],
+      [
+        "Monitor crop",
+        "Record observations and seek expert help"
+      ],
+      [
+        "Harvest",
+        "Confirm maturity and market options"
+      ]
+    ],
+    "cta": "Save guide offline",
+    "file": "063-crop-guide.html",
+    "png": "063-crop-guide.png",
+    "route": "screen/063",
+    "data": "cropGuides",
+    "actions": "Timeline and region/crop; download offline 90",
+    "acceptance": "Source/date; downloaded copy available offline"
+  },
+  {
+    "id": 64,
+    "group": "Weather & Advisory",
+    "art": "rain",
+    "tag": "Plan around the sky",
+    "title": "Soil health guide",
+    "kind": "form",
+    "intro": "Record soil test values for expert discussion.",
+    "items": [
+      [
+        "Soil pH",
+        "6.8"
+      ],
+      [
+        "Organic carbon (%)",
+        "0.6"
+      ],
+      [
+        "Nitrogen",
+        "Enter report value"
+      ],
+      [
+        "Phosphorus",
+        "Enter report value"
+      ],
+      [
+        "Potassium",
+        "Enter report value"
+      ]
+    ],
+    "cta": "Save soil record",
+    "file": "064-soil-health-guide.html",
+    "png": "064-soil-health-guide.png",
+    "route": "screen/064",
+    "data": "soilRecords",
+    "actions": "Validate pH/units and test date; save; show curated guide",
+    "acceptance": "No unsupported fertilizer dose; seek expert if uncertain"
+  },
+  {
+    "id": 65,
+    "group": "Weather & Advisory",
+    "art": "rain",
+    "tag": "Plan around the sky",
+    "title": "Pest alerts",
+    "kind": "feed",
+    "intro": "Community reports need local confirmation.",
+    "items": [
+      [
+        "Paddy · Krishnagiri",
+        "Leaf damage reported · Unverified"
+      ],
+      [
+        "Tomato · Hosur",
+        "Pest observation · Unverified"
+      ],
+      [
+        "What to do",
+        "Ask an agricultural officer before treatment"
+      ]
+    ],
+    "cta": "Report observation",
+    "file": "065-pest-alerts.html",
+    "png": "065-pest-alerts.png",
+    "route": "screen/065",
+    "data": "pestObservations",
+    "actions": "Display verified/reported status; submit observation via sheet",
+    "acceptance": "Report distinct from confirmed outbreak; moderation"
+  },
+  {
+    "id": 66,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Mandi dashboard",
+    "kind": "mandi",
+    "intro": "Local market watch · Sample rates",
+    "items": [
+      [
+        "Paddy",
+        "₹2,250 / q · +2.1%"
+      ],
+      [
+        "Tomato",
+        "₹3,200 / q · −3.0%"
+      ],
+      [
+        "Groundnut",
+        "₹6,100 / q · +1.4%"
+      ],
+      [
+        "Banana",
+        "₹2,800 / q · No change"
+      ]
+    ],
+    "cta": "View market comparison",
+    "file": "066-mandi-dashboard.html",
+    "png": "066-mandi-dashboard.png",
+    "route": "screen/066",
+    "data": "mandiPrices",
+    "actions": "Filter crop/market/date; trends 67, compare 68",
+    "acceptance": "Price per standardized unit and source/date"
+  },
+  {
+    "id": 67,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Crop price trends",
+    "kind": "chart",
+    "intro": "Paddy · 30-day trend",
+    "items": [
+      [
+        "₹2,250 / q",
+        "Latest sample rate"
+      ],
+      [
+        "₹2,325",
+        "High"
+      ],
+      [
+        "₹2,100",
+        "Low"
+      ],
+      [
+        "Source",
+        "Illustrative · not live market data"
+      ]
+    ],
+    "cta": "Compare markets",
+    "file": "067-crop-price-trends.html",
+    "png": "067-crop-price-trends.png",
+    "route": "screen/067",
+    "data": "mandiPrices",
+    "actions": "Chart and accessible table over dates; market comparison 68",
+    "acceptance": "Handle missing points no interpolation as real"
+  },
+  {
+    "id": 68,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Market comparison",
+    "kind": "compare",
+    "intro": "Paddy · sample nearby rates",
+    "items": [
+      [
+        "Krishnagiri mandi",
+        "₹2,250 / q · 8 km"
+      ],
+      [
+        "Hosur market",
+        "₹2,285 / q · 35 km"
+      ],
+      [
+        "Bargur buyer",
+        "₹2,230 / q · Pickup available"
+      ]
+    ],
+    "cta": "Calculate net selling revenue",
+    "file": "068-market-comparison.html",
+    "png": "068-market-comparison.png",
+    "route": "screen/068",
+    "data": "mandiPrices, transport estimate",
+    "actions": "Sort markets by price/distance; 69",
+    "acceptance": "Comparable quantity units; stale warning"
+  },
+  {
+    "id": 69,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Smart selling calculator",
+    "kind": "sell",
+    "intro": "Compare the money you actually receive.",
+    "items": [
+      [
+        "Harvest quantity",
+        "20 q"
+      ],
+      [
+        "Mandi A",
+        "₹2,250/q · ₹1,800 travel · ₹900 fee"
+      ],
+      [
+        "Mandi B",
+        "₹2,285/q · ₹3,000 travel · ₹914 fee"
+      ],
+      [
+        "Direct buyer",
+        "₹2,230/q · ₹500 travel · No fee"
+      ]
+    ],
+    "cta": "Compare offers",
+    "file": "069-smart-selling-calculator.html",
+    "png": "069-smart-selling-calculator.png",
+    "route": "screen/069",
+    "data": "offers, calculator local",
+    "actions": "Compare net proceeds = qty*price - selling costs; back 35/59/68",
+    "acceptance": "Integer paise, explicit assumptions; not profit"
+  },
+  {
+    "id": 70,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Finance dashboard",
+    "kind": "finance",
+    "intro": "Your season in numbers.",
+    "items": [
+      [
+        "₹24,850",
+        "Net recorded income"
+      ],
+      [
+        "₹42,000",
+        "Sales income"
+      ],
+      [
+        "₹17,150",
+        "Expenses"
+      ],
+      [
+        "Seeds",
+        "₹4,200"
+      ],
+      [
+        "Labour",
+        "₹6,450"
+      ],
+      [
+        "Other",
+        "₹6,500"
+      ]
+    ],
+    "cta": "Add transaction",
+    "file": "070-finance-dashboard.html",
+    "png": "070-finance-dashboard.png",
+    "route": "screen/070",
+    "data": "transactions",
+    "actions": "Income, expense, net period; add chooser 71/72, report 73",
+    "acceptance": "Private data; period totals accurate"
+  },
+  {
+    "id": 71,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Add expense",
+    "kind": "form",
+    "intro": "Record a farm expense.",
+    "items": [
+      [
+        "Category",
+        "Seed"
+      ],
+      [
+        "Amount (₹)",
+        "1200"
+      ],
+      [
+        "Crop",
+        "Paddy"
+      ],
+      [
+        "Date",
+        "11 Dec 2026"
+      ],
+      [
+        "Note",
+        "Seed purchase"
+      ]
+    ],
+    "cta": "Save expense",
+    "file": "071-add-expense.html",
+    "png": "071-add-expense.png",
+    "route": "screen/071",
+    "data": "transactions[type=expense]",
+    "actions": "Validate amount/category/farm/date; save 70",
+    "acceptance": "Positive paise; edit/delete with confirm"
+  },
+  {
+    "id": 72,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Add income",
+    "kind": "form",
+    "intro": "Record your farm income.",
+    "items": [
+      [
+        "Crop",
+        "Tomato"
+      ],
+      [
+        "Amount (₹)",
+        "2560"
+      ],
+      [
+        "Quantity (kg)",
+        "80"
+      ],
+      [
+        "Date",
+        "11 Dec 2026"
+      ],
+      [
+        "Buyer",
+        "Local retailer"
+      ]
+    ],
+    "cta": "Save income",
+    "file": "072-add-income.html",
+    "png": "072-add-income.png",
+    "route": "screen/072",
+    "data": "transactions[type=income]",
+    "actions": "Validate amount/crop/farm/date; save 70",
+    "acceptance": "Separate trade record; no double counting"
+  },
+  {
+    "id": 73,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Profit report",
+    "kind": "finance",
+    "intro": "Season summary · Sample records",
+    "items": [
+      [
+        "₹24,850",
+        "Net recorded income"
+      ],
+      [
+        "₹42,000",
+        "Income"
+      ],
+      [
+        "₹17,150",
+        "Expenses"
+      ],
+      [
+        "Paddy",
+        "₹13,200 net"
+      ],
+      [
+        "Tomato",
+        "₹11,650 net"
+      ]
+    ],
+    "cta": "Export summary",
+    "file": "073-profit-report.html",
+    "png": "073-profit-report.png",
+    "route": "screen/073",
+    "data": "transactions",
+    "actions": "Period/crop filter, charts accessible table, export CSV/share local",
+    "acceptance": "Correct income minus expense; no cloud leakage"
+  },
+  {
+    "id": 74,
+    "group": "Mandi & Finance",
+    "art": "paddy",
+    "tag": "Make every harvest count",
+    "title": "Loan and insurance guide",
+    "kind": "list",
+    "intro": "Understand your support options.",
+    "items": [
+      [
+        "Kisan Credit Card",
+        "Ask bank about eligibility and current terms"
+      ],
+      [
+        "Crop insurance",
+        "Check current crop and location coverage"
+      ],
+      [
+        "Documents",
+        "Prepare records and identity proof"
+      ],
+      [
+        "Safety",
+        "Verify official terms before applying"
+      ]
+    ],
+    "cta": "Browse schemes",
+    "file": "074-loan-and-insurance-guide.html",
+    "png": "074-loan-and-insurance-guide.png",
+    "route": "screen/074",
+    "data": "schemes",
+    "actions": "Curated loan/insurance guides; official source; 15",
+    "acceptance": "No lending approval or guaranteed terms"
+  },
+  {
+    "id": 75,
+    "group": "Farm Services",
+    "art": "tractor",
+    "tag": "A village of support",
+    "title": "Services directory",
+    "kind": "grid",
+    "intro": "Find help close to your farm.",
+    "items": [
+      [
+        "Equipment rental",
+        "Machinery near you"
+      ],
+      [
+        "Labour finder",
+        "Local work teams"
+      ],
+      [
+        "Transport sharing",
+        "Move your harvest"
+      ],
+      [
+        "Group buying",
+        "Coordinate bulk orders"
+      ],
+      [
+        "Soil testing",
+        "Find test centres"
+      ],
+      [
+        "Agriculture officers",
+        "Official guidance"
+      ]
+    ],
+    "cta": "Search services",
+    "file": "075-services-directory.html",
+    "png": "075-services-directory.png",
+    "route": "screen/075",
+    "data": "services",
+    "actions": "Directory categories ->76–80; search/filter",
+    "acceptance": "Each tile opens correct module"
+  },
+  {
+    "id": 76,
+    "group": "Farm Services",
+    "art": "tractor",
+    "tag": "A village of support",
+    "title": "Equipment rental",
+    "kind": "catalog",
+    "intro": "Book machinery for your work.",
+    "items": [
+      [
+        "45 HP tractor",
+        "₹850 / hour · 4 km"
+      ],
+      [
+        "Power tiller",
+        "₹1,200 / day · 7 km"
+      ],
+      [
+        "Sprayer",
+        "₹350 / day · 3 km"
+      ],
+      [
+        "Harvester",
+        "Request quote · 12 km"
+      ]
+    ],
+    "cta": "Request rental",
+    "file": "076-equipment-rental.html",
+    "png": "076-equipment-rental.png",
+    "route": "screen/076",
+    "data": "serviceRequests, listings",
+    "actions": "Search rental availability; request sheet date/time ->52",
+    "acceptance": "No confirmed booking until provider acknowledges"
+  },
+  {
+    "id": 77,
+    "group": "Farm Services",
+    "art": "tractor",
+    "tag": "A village of support",
+    "title": "Labour finder",
+    "kind": "list",
+    "intro": "Find local farm work teams.",
+    "items": [
+      [
+        "Bargur field team",
+        "5 workers · Contact for rates"
+      ],
+      [
+        "Hosur harvest team",
+        "8 workers · Contact for dates"
+      ],
+      [
+        "Krishnagiri crew",
+        "3 workers · Contact for rates"
+      ]
+    ],
+    "cta": "Post labour requirement",
+    "file": "077-labour-finder.html",
+    "png": "077-labour-finder.png",
+    "route": "screen/077",
+    "data": "serviceRequests",
+    "actions": "Filter labour/locality; post requirement sheet; chat provider",
+    "acceptance": "No personal phone exposed; moderation"
+  },
+  {
+    "id": 78,
+    "group": "Farm Services",
+    "art": "tractor",
+    "tag": "A village of support",
+    "title": "Transport sharing",
+    "kind": "list",
+    "intro": "Share transport to local markets.",
+    "items": [
+      [
+        "Bargur → Krishnagiri",
+        "2 slots · 13 Dec"
+      ],
+      [
+        "Hosur → market yard",
+        "1 slot · 14 Dec"
+      ],
+      [
+        "Bargur → Hosur",
+        "Request space · 15 Dec"
+      ]
+    ],
+    "cta": "Post transport need",
+    "file": "078-transport-sharing.html",
+    "png": "078-transport-sharing.png",
+    "route": "screen/078",
+    "data": "serviceRequests",
+    "actions": "Post origin/destination/date/capacity; join via request",
+    "acceptance": "No confirmed ride/payment; consented location"
+  },
+  {
+    "id": 79,
+    "group": "Farm Services",
+    "art": "tractor",
+    "tag": "A village of support",
+    "title": "Group buying",
+    "kind": "list",
+    "intro": "Coordinate with nearby farmers.",
+    "items": [
+      [
+        "Paddy seed order",
+        "8 farmers interested · Confirm price"
+      ],
+      [
+        "Farm input order",
+        "5 farmers interested · Open request"
+      ],
+      [
+        "Fodder purchase",
+        "3 farmers interested · Open request"
+      ]
+    ],
+    "cta": "Create group request",
+    "file": "079-group-buying.html",
+    "png": "079-group-buying.png",
+    "route": "screen/079",
+    "data": "serviceRequests, memberships",
+    "actions": "Join/create bulk request; unit/quantity and status",
+    "acceptance": "No funds collected; duplicate join prevented"
+  },
+  {
+    "id": 80,
+    "group": "Farm Services",
+    "art": "tractor",
+    "tag": "A village of support",
+    "title": "Agricultural officer directory",
+    "kind": "list",
+    "intro": "Connect with qualified local support.",
+    "items": [
+      [
+        "District agriculture office",
+        "Krishnagiri · Verify official contacts"
+      ],
+      [
+        "Local extension officer",
+        "Bargur · Contact office"
+      ],
+      [
+        "KVK directory",
+        "Find official regional centre"
+      ]
+    ],
+    "cta": "View official directory",
+    "file": "080-agricultural-officer-directory.html",
+    "png": "080-agricultural-officer-directory.png",
+    "route": "screen/080",
+    "data": "officers",
+    "actions": "Search district/office; verified directory link, consented call",
+    "acceptance": "Source/date and no fabricated contact"
+  },
+  {
+    "id": 81,
+    "group": "Thulir AI",
+    "art": "ai",
+    "tag": "Ask in your own words",
+    "title": "AI assistant",
+    "kind": "assistant",
+    "intro": "Vanakkam! How can I help your farm?",
+    "items": [
+      [
+        "Find a scheme",
+        "What support could match my farm?"
+      ],
+      [
+        "Compare inputs",
+        "Find sample local input prices"
+      ],
+      [
+        "Plan my tasks",
+        "What should I check this week?"
+      ],
+      [
+        "Important",
+        "AI is a design concept. Confirm advice with qualified sources."
+      ]
+    ],
+    "cta": "Ask Thulir",
+    "file": "081-ai-assistant.html",
+    "png": "081-ai-assistant.png",
+    "route": "screen/081",
+    "data": "aiConversations",
+    "actions": "Ask text; grounded response source citations, safety, save 84; voice 82/history 83",
+    "acceptance": "No Gemini secret in client; failure/retry/uncertainty"
+  },
+  {
+    "id": 82,
+    "group": "Thulir AI",
+    "art": "ai",
+    "tag": "Ask in your own words",
+    "title": "Voice interaction",
+    "kind": "voice",
+    "intro": "Speak naturally in Tamil or English.",
+    "items": [
+      [
+        "தமிழில் பேசுங்கள்",
+        "Tap the microphone to begin"
+      ],
+      [
+        "Privacy",
+        "Voice recording requires your permission"
+      ],
+      [
+        "Offline",
+        "Voice availability depends on device support"
+      ]
+    ],
+    "cta": "Start listening",
+    "file": "082-voice-interaction.html",
+    "png": "082-voice-interaction.png",
+    "route": "screen/082",
+    "data": "Voice input",
+    "actions": "Request mic permission, listen, edit transcript, submit to 81",
+    "acceptance": "Cancel/denied/unsupported Tamil STT fallback text"
+  },
+  {
+    "id": 83,
+    "group": "Thulir AI",
+    "art": "ai",
+    "tag": "Ask in your own words",
+    "title": "Conversation history",
+    "kind": "list",
+    "intro": "Return to earlier conversations.",
+    "items": [
+      [
+        "Scheme document checklist",
+        "Today · 10:20"
+      ],
+      [
+        "Paddy planning",
+        "Yesterday"
+      ],
+      [
+        "Market price comparison",
+        "9 Dec"
+      ]
+    ],
+    "cta": "New conversation",
+    "file": "083-conversation-history.html",
+    "png": "083-conversation-history.png",
+    "route": "screen/083",
+    "data": "aiConversations",
+    "actions": "Open history 81; new/delete confirmation",
+    "acceptance": "Owner only, retention settings"
+  },
+  {
+    "id": 84,
+    "group": "Thulir AI",
+    "art": "ai",
+    "tag": "Ask in your own words",
+    "title": "Saved answers",
+    "kind": "list",
+    "intro": "Useful information to revisit.",
+    "items": [
+      [
+        "Questions for my agriculture officer",
+        "Saved today"
+      ],
+      [
+        "How to compare seed prices",
+        "Saved yesterday"
+      ],
+      [
+        "Scheme documents to prepare",
+        "Saved 8 Dec"
+      ]
+    ],
+    "cta": "Ask another question",
+    "file": "084-saved-answers.html",
+    "png": "084-saved-answers.png",
+    "route": "screen/084",
+    "data": "users/{uid}/savedAnswers",
+    "actions": "Open/remove saved response; return 81",
+    "acceptance": "Retain source/version and stale flag"
+  },
+  {
+    "id": 85,
+    "group": "Profile & Settings",
+    "art": "farm",
+    "tag": "Make Thulir yours",
+    "title": "Profile",
+    "kind": "profile",
+    "intro": "Arulselvan · Farmer",
+    "items": [
+      [
+        "Farm",
+        "Green Valley Farm · 2.5 acres"
+      ],
+      [
+        "Location",
+        "Bargur, Krishnagiri"
+      ],
+      [
+        "Languages",
+        "Tamil / English"
+      ],
+      [
+        "Verification",
+        "Not verified"
+      ],
+      [
+        "Saved items",
+        "7 items"
+      ]
+    ],
+    "cta": "Edit profile",
+    "file": "085-profile.html",
+    "png": "085-profile.png",
+    "route": "screen/085",
+    "data": "users, publicProfiles",
+    "actions": "Profile/status, links 86–92, role dashboard 93 if role allowed",
+    "acceptance": "Private/public split; sign out confirmation"
+  },
+  {
+    "id": 86,
+    "group": "Profile & Settings",
+    "art": "farm",
+    "tag": "Make Thulir yours",
+    "title": "Edit profile",
+    "kind": "form",
+    "intro": "Keep your information up to date.",
+    "items": [
+      [
+        "Name",
+        "Arulselvan"
+      ],
+      [
+        "Mobile number",
+        "+91 ••••• 43210"
+      ],
+      [
+        "District",
+        "Krishnagiri"
+      ],
+      [
+        "Preferred language",
+        "Tamil"
+      ],
+      [
+        "Account role",
+        "Farmer"
+      ]
+    ],
+    "cta": "Save changes",
+    "file": "086-edit-profile.html",
+    "png": "086-edit-profile.png",
+    "route": "screen/086",
+    "data": "users,publicProfiles",
+    "actions": "Edit names, locale, location, contact consent; save 85",
+    "acceptance": "Role/verified status cannot be client edited"
+  },
+  {
+    "id": 87,
+    "group": "Profile & Settings",
+    "art": "farm",
+    "tag": "Make Thulir yours",
+    "title": "Verification",
+    "kind": "timeline",
+    "intro": "Build trust with your community.",
+    "items": [
+      [
+        "Phone verified",
+        "Completed (demo)"
+      ],
+      [
+        "Farm profile",
+        "Completed"
+      ],
+      [
+        "Identity review",
+        "Not submitted"
+      ],
+      [
+        "Admin decision",
+        "Pending submission"
+      ]
+    ],
+    "cta": "Start verification",
+    "file": "087-verification.html",
+    "png": "087-verification.png",
+    "route": "screen/087",
+    "data": "verificationRequests",
+    "actions": "Submit minimal evidence/official review request; status tracking",
+    "acceptance": "No Aadhaar/bank uploads in MVP; no self-approval"
+  },
+  {
+    "id": 88,
+    "group": "Profile & Settings",
+    "art": "farm",
+    "tag": "Make Thulir yours",
+    "title": "Language settings",
+    "kind": "choice",
+    "intro": "Use Thulir in your preferred language.",
+    "items": [
+      [
+        "தமிழ்",
+        "Tamil"
+      ],
+      [
+        "English",
+        "English"
+      ],
+      [
+        "Read aloud",
+        "Enable text-to-speech when available"
+      ]
+    ],
+    "cta": "Apply language",
+    "file": "088-language-settings.html",
+    "png": "088-language-settings.png",
+    "route": "screen/088",
+    "data": "preferences.locale",
+    "actions": "Apply locale immediately; persist; return 85",
+    "acceptance": "Tamil/English layout and semantic labels"
+  },
+  {
+    "id": 89,
+    "group": "Profile & Settings",
+    "art": "farm",
+    "tag": "Make Thulir yours",
+    "title": "Notification settings",
+    "kind": "switch",
+    "intro": "Choose which updates you receive.",
+    "items": [
+      [
+        "Scheme deadlines",
+        "On"
+      ],
+      [
+        "Weather alerts",
+        "On"
+      ],
+      [
+        "Market price updates",
+        "Off"
+      ],
+      [
+        "Community messages",
+        "On"
+      ],
+      [
+        "Farm reminders",
+        "On"
+      ]
+    ],
+    "cta": "Save preferences",
+    "file": "089-notification-settings.html",
+    "png": "089-notification-settings.png",
+    "route": "screen/089",
+    "data": "preferences.notifications",
+    "actions": "Toggle categories, request OS permission; save",
+    "acceptance": "OS denial doesn't misrepresent enabled status"
+  },
+  {
+    "id": 90,
+    "group": "Profile & Settings",
+    "art": "farm",
+    "tag": "Make Thulir yours",
+    "title": "Offline downloads",
+    "kind": "list",
+    "intro": "Keep important information with you.",
+    "items": [
+      [
+        "Saved schemes",
+        "3 items · Available offline"
+      ],
+      [
+        "Crop guides",
+        "2 items · Available offline"
+      ],
+      [
+        "Listing drafts",
+        "1 draft · Waiting to sync"
+      ],
+      [
+        "Low-data mode",
+        "Compressed images"
+      ]
+    ],
+    "cta": "Manage downloads",
+    "file": "090-offline-downloads.html",
+    "png": "090-offline-downloads.png",
+    "route": "screen/090",
+    "data": "offlineDownloads",
+    "actions": "Download/delete saved guides, schemes; size/status/last sync",
+    "acceptance": "Offline readable; retry/space errors"
+  },
+  {
+    "id": 91,
+    "group": "Profile & Settings",
+    "art": "farm",
+    "tag": "Make Thulir yours",
+    "title": "Privacy and security",
+    "kind": "switch",
+    "intro": "You are in control of your information.",
+    "items": [
+      [
+        "Show phone number",
+        "Off"
+      ],
+      [
+        "Share precise location",
+        "Off"
+      ],
+      [
+        "Allow voice input",
+        "Off"
+      ],
+      [
+        "Login alerts",
+        "On"
+      ],
+      [
+        "Account data",
+        "Request export or deletion"
+      ]
+    ],
+    "cta": "Save privacy settings",
+    "file": "091-privacy-and-security.html",
+    "png": "091-privacy-and-security.png",
+    "route": "screen/091",
+    "data": "preferences.privacy, blocks",
+    "actions": "Contact visibility, blocked users, AI history, deletion request",
+    "acceptance": "Privacy defaults off, deletion confirmation, reauth"
+  },
+  {
+    "id": 92,
+    "group": "Profile & Settings",
+    "art": "farm",
+    "tag": "Make Thulir yours",
+    "title": "Help centre",
+    "kind": "list",
+    "intro": "We're here to help.",
+    "items": [
+      [
+        "Getting started",
+        "Learn how to use Thulir"
+      ],
+      [
+        "Report a problem",
+        "Tell us what happened"
+      ],
+      [
+        "Marketplace safety",
+        "Avoid advance-payment scams"
+      ],
+      [
+        "Language support",
+        "Tamil and English"
+      ]
+    ],
+    "cta": "Contact support",
+    "file": "092-help-centre.html",
+    "png": "092-help-centre.png",
+    "route": "screen/092",
+    "data": "helpArticles, supportRequests",
+    "actions": "FAQs, scam safety, report/contact support sheet",
+    "acceptance": "No invented contact; fallback official source"
+  },
+  {
+    "id": 93,
+    "group": "Shop Owner & Buyer",
+    "art": "shop",
+    "tag": "Your business workspace",
+    "title": "Role dashboard",
+    "kind": "finance",
+    "intro": "Green Agro Centre · Business",
+    "items": [
+      [
+        "12",
+        "Active product prices"
+      ],
+      [
+        "4",
+        "New enquiries"
+      ],
+      [
+        "3",
+        "Offers awaiting response"
+      ],
+      [
+        "Price updates",
+        "2 need review"
+      ],
+      [
+        "Verification",
+        "Pending"
+      ]
+    ],
+    "cta": "Update prices",
+    "file": "093-role-dashboard.html",
+    "png": "093-role-dashboard.png",
+    "route": "screen/093",
+    "data": "shops/offers, role dashboard",
+    "actions": "Shop price dashboard ->94/95/97; buyer offers ->96; mentor 49/50",
+    "acceptance": "Appropriate role-specific content/no admin claiming"
+  },
+  {
+    "id": 94,
+    "group": "Shop Owner & Buyer",
+    "art": "shop",
+    "tag": "Your business workspace",
+    "title": "Manage shop",
+    "kind": "form",
+    "intro": "Keep your shop details accurate.",
+    "items": [
+      [
+        "Shop name",
+        "Green Agro Centre"
+      ],
+      [
+        "District",
+        "Krishnagiri"
+      ],
+      [
+        "Village",
+        "Bargur"
+      ],
+      [
+        "Categories",
+        "Seeds and crop inputs"
+      ],
+      [
+        "Contact sharing",
+        "In-app chat first"
+      ]
+    ],
+    "cta": "Save shop details",
+    "file": "094-manage-shop.html",
+    "png": "094-manage-shop.png",
+    "route": "screen/094",
+    "data": "shops",
+    "actions": "Create/edit shop, hours, coarse location/contact consent; save 93",
+    "acceptance": "Owner only; verification reset on material changes"
+  },
+  {
+    "id": 95,
+    "group": "Shop Owner & Buyer",
+    "art": "shop",
+    "tag": "Your business workspace",
+    "title": "Update prices",
+    "kind": "form",
+    "intro": "Publish a clear, comparable price.",
+    "items": [
+      [
+        "Product",
+        "Neem oil"
+      ],
+      [
+        "Brand",
+        "Demo brand"
+      ],
+      [
+        "Pack size",
+        "1 L"
+      ],
+      [
+        "Price (₹)",
+        "410"
+      ],
+      [
+        "In stock",
+        "Confirm availability"
+      ],
+      [
+        "Updated",
+        "11 Dec 2026"
+      ]
+    ],
+    "cta": "Save price",
+    "file": "095-update-prices.html",
+    "png": "095-update-prices.png",
+    "route": "screen/095",
+    "data": "prices, products",
+    "actions": "Select exact SKU pack/unit, price stock, timestamp; submit ",
+    "acceptance": "Shop owner only; server timestamp; audit"
+  },
+  {
+    "id": 96,
+    "group": "Shop Owner & Buyer",
+    "art": "shop",
+    "tag": "Your business workspace",
+    "title": "Manage offers",
+    "kind": "offers",
+    "intro": "Review your buyer enquiries.",
+    "items": [
+      [
+        "Tomato harvest",
+        "80 kg · ₹33 / kg · Awaiting reply"
+      ],
+      [
+        "Paddy",
+        "12 q · ₹2,230 / q · Draft"
+      ],
+      [
+        "Banana",
+        "120 kg · Request details"
+      ]
+    ],
+    "cta": "Create offer",
+    "file": "096-manage-offers.html",
+    "png": "096-manage-offers.png",
+    "route": "screen/096",
+    "data": "offers",
+    "actions": "Create/counter/withdraw buyer offer for selected listing; 35",
+    "acceptance": "State transition checked, no duplicate accept"
+  },
+  {
+    "id": 97,
+    "group": "Shop Owner & Buyer",
+    "art": "shop",
+    "tag": "Your business workspace",
+    "title": "Business verification",
+    "kind": "timeline",
+    "intro": "Make your business profile trustworthy.",
+    "items": [
+      [
+        "Phone verification",
+        "Completed (demo)"
+      ],
+      [
+        "Business details",
+        "Completed"
+      ],
+      [
+        "Supporting proof",
+        "Not submitted"
+      ],
+      [
+        "Admin review",
+        "Not started"
+      ]
+    ],
+    "cta": "Submit for review",
+    "file": "097-business-verification.html",
+    "png": "097-business-verification.png",
+    "route": "screen/097",
+    "data": "verificationRequests",
+    "actions": "Submit shop proof details through restricted review; view status",
+    "acceptance": "No personal identity docs in prototype; admin approval only"
+  },
+  {
+    "id": 98,
+    "group": "Admin",
+    "art": "scheme",
+    "tag": "Thulir operations",
+    "title": "Admin dashboard",
+    "kind": "admin",
+    "intro": "Moderation and data quality",
+    "items": [
+      [
+        "24",
+        "Pending verifications"
+      ],
+      [
+        "8",
+        "Reported listings"
+      ],
+      [
+        "5",
+        "Scheme reviews due"
+      ],
+      [
+        "12",
+        "Outdated shop prices"
+      ],
+      [
+        "Latest activity",
+        "New report · 10:42"
+      ]
+    ],
+    "cta": "Review queue",
+    "file": "098-admin-dashboard.html",
+    "png": "098-admin-dashboard.png",
+    "route": "screen/098",
+    "data": "adminStats, moderation queues",
+    "actions": "Restricted dashboard; user 99, schemes 100, listings 101, reports 102, analytics 103",
+    "acceptance": "Server admin claim required; aggregated metrics"
+  },
+  {
+    "id": 99,
+    "group": "Admin",
+    "art": "scheme",
+    "tag": "Thulir operations",
+    "title": "User verification",
+    "kind": "queue",
+    "intro": "Review accounts requesting a badge.",
+    "items": [
+      [
+        "Meena · Mentor",
+        "Pending · Experience proof needed"
+      ],
+      [
+        "Green Agro · Shop",
+        "Pending · Business proof"
+      ],
+      [
+        "Muthu · Farmer",
+        "Pending · Identity proof"
+      ],
+      [
+        "Ravi · Equipment owner",
+        "Pending · Details incomplete"
+      ]
+    ],
+    "cta": "Review selected user",
+    "file": "099-user-verification.html",
+    "png": "099-user-verification.png",
+    "route": "screen/099",
+    "data": "verificationRequests",
+    "actions": "Review evidence, approve/reject reason via server",
+    "acceptance": "Audit actor/time; no self-approval"
+  },
+  {
+    "id": 100,
+    "group": "Admin",
+    "art": "scheme",
+    "tag": "Thulir operations",
+    "title": "Scheme management",
+    "kind": "queue",
+    "intro": "Maintain accurate scheme information.",
+    "items": [
+      [
+        "Micro-irrigation support",
+        "Source review due"
+      ],
+      [
+        "Crop insurance",
+        "Season dates need verification"
+      ],
+      [
+        "PM-KISAN",
+        "Official link check"
+      ],
+      [
+        "KCC",
+        "Terms review due"
+      ]
+    ],
+    "cta": "Add scheme",
+    "file": "100-scheme-management.html",
+    "png": "100-scheme-management.png",
+    "route": "screen/100",
+    "data": "schemes",
+    "actions": "Create/edit/publish/archive with source date, rules and deadline",
+    "acceptance": "Publication requires validation and verified source"
+  },
+  {
+    "id": 101,
+    "group": "Admin",
+    "art": "scheme",
+    "tag": "Thulir operations",
+    "title": "Listing moderation",
+    "kind": "queue",
+    "intro": "Review marketplace listing quality.",
+    "items": [
+      [
+        "Tomato listing",
+        "Duplicate image reported"
+      ],
+      [
+        "Cattle listing",
+        "Health claim needs review"
+      ],
+      [
+        "Seed listing",
+        "Certification details missing"
+      ],
+      [
+        "Equipment listing",
+        "Price ambiguity"
+      ]
+    ],
+    "cta": "Review listing",
+    "file": "101-listing-moderation.html",
+    "png": "101-listing-moderation.png",
+    "route": "screen/101",
+    "data": "listings",
+    "actions": "Review flagged listing, retain/hide with reason, notify owner",
+    "acceptance": "Audit, reversible hide, prevent unauthorized edit"
+  },
+  {
+    "id": 102,
+    "group": "Admin",
+    "art": "scheme",
+    "tag": "Thulir operations",
+    "title": "Reported content",
+    "kind": "queue",
+    "intro": "Investigate reports fairly.",
+    "items": [
+      [
+        "Report #034",
+        "Suspicious advance payment request"
+      ],
+      [
+        "Report #035",
+        "Incorrect shop price"
+      ],
+      [
+        "Report #036",
+        "Abusive comment"
+      ],
+      [
+        "Report #037",
+        "Potential duplicate listing"
+      ]
+    ],
+    "cta": "Open report",
+    "file": "102-reported-content.html",
+    "png": "102-reported-content.png",
+    "route": "screen/102",
+    "data": "reports",
+    "actions": "Open report, assess evidence, resolve/escalate; block/moderation action",
+    "acceptance": "Reporter identity protected; audit trail"
+  },
+  {
+    "id": 103,
+    "group": "Admin",
+    "art": "scheme",
+    "tag": "Thulir operations",
+    "title": "Analytics",
+    "kind": "chart",
+    "intro": "Prototype activity overview",
+    "items": [
+      [
+        "1,240",
+        "Sample active users"
+      ],
+      [
+        "320",
+        "Scheme views"
+      ],
+      [
+        "184",
+        "Marketplace enquiries"
+      ],
+      [
+        "92",
+        "Price comparisons"
+      ],
+      [
+        "All metrics",
+        "Synthetic demo dataset"
+      ]
+    ],
+    "cta": "Export report",
+    "file": "103-analytics.html",
+    "png": "103-analytics.png",
+    "route": "screen/103",
+    "data": "adminStats",
+    "actions": "Date range, aggregate counts, export CSV",
+    "acceptance": "No raw private PII; access and export audited"
+  }
+]
