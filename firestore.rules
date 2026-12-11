@@ -1,0 +1,263 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email == 'akashparamesh21@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, uid) {
+      return data.userId == uid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.role in ['FARMER', 'MENTOR', 'BUYER', 'SHOP'] &&
+        data.locale in ['ta', 'en'] &&
+        data.district is string && data.district.size() >= 1 && data.district.size() <= 60 &&
+        (!('village' in data) || (data.village is string && data.village.size() <= 60)) &&
+        data.contactConsent is bool &&
+        data.onboardingComplete is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFarm(data, uid) {
+      return data.userId == uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.acres is number && data.acres > 0 && data.acres <= 10000 &&
+        data.tenure is string && data.tenure.size() >= 1 && data.tenure.size() <= 40 &&
+        data.irrigation is string && data.irrigation.size() >= 1 && data.irrigation.size() <= 60 &&
+        data.district is string && data.district.size() >= 1 && data.district.size() <= 60 &&
+        data.primaryCrop is string && data.primaryCrop.size() >= 1 && data.primaryCrop.size() <= 60 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTransaction(data, uid) {
+      return data.userId == uid &&
+        data.kind in ['INCOME', 'EXPENSE'] &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        data.crop is string && data.crop.size() >= 1 && data.crop.size() <= 60 &&
+        data.amountPaise is int && data.amountPaise > 0 && data.amountPaise <= 100000000000 &&
+        data.dateLocal is string && data.dateLocal.size() >= 8 && data.dateLocal.size() <= 20 &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 240)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidActivity(data, uid) {
+      return data.userId == uid &&
+        data.farmName is string && data.farmName.size() >= 1 && data.farmName.size() <= 80 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.dateLocal is string && data.dateLocal.size() >= 8 && data.dateLocal.size() <= 20 &&
+        data.done is bool &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidChecklist(data, uid) {
+      return data.userId == uid &&
+        data.schemeId is string && data.schemeId.size() >= 1 && data.schemeId.size() <= 64 &&
+        data.readyCount is int && data.readyCount >= 0 && data.readyCount <= 20 &&
+        data.totalCount is int && data.totalCount >= 1 && data.totalCount <= 20 &&
+        data.readyKeys is list && data.readyKeys.size() <= 20 &&
+        (data.readyKeys.size() == 0 || data.readyKeys[0] is string) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidListing(data, uid) {
+      return data.userId == uid &&
+        data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 80 &&
+        data.type in ['PRODUCE', 'SEED', 'CATTLE', 'EQUIPMENT'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.quantity is number && data.quantity > 0 && data.quantity <= 1000000 &&
+        data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 32 &&
+        data.pricePaise is int && data.pricePaise > 0 && data.pricePaise <= 100000000000 &&
+        data.district is string && data.district.size() >= 1 && data.district.size() <= 60 &&
+        data.status in ['ACTIVE', 'PAUSED', 'SOLD', 'HIDDEN'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidReport(data, uid) {
+      return data.reporterUid == uid &&
+        data.targetType is string && data.targetType.size() >= 1 && data.targetType.size() <= 40 &&
+        data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+        data.reason is string && data.reason.size() >= 2 && data.reason.size() <= 240 &&
+        data.status in ['OPEN', 'RESOLVED', 'DISMISSED'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isOwner(adminUid);
+      allow list, write: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+
+      allow create: if isValidId(userId) && isOwner(userId) &&
+        incoming().keys().hasAll(['userId', 'displayName', 'role', 'locale', 'district', 'contactConsent', 'onboardingComplete', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'role', 'locale', 'district', 'village', 'contactConsent', 'onboardingComplete', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isValidId(userId) && isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().role == existing().role &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'locale', 'district', 'village', 'contactConsent', 'onboardingComplete', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /farms/{farmId} {
+        allow get: if isValidId(farmId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(farmId) && isOwner(userId) &&
+          incoming().keys().hasAll(['userId', 'name', 'acres', 'tenure', 'irrigation', 'district', 'primaryCrop', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'name', 'acres', 'tenure', 'irrigation', 'district', 'primaryCrop', 'createdAt', 'updatedAt']) &&
+          isValidFarm(incoming(), userId);
+        allow update: if isValidId(farmId) && isOwner(userId) &&
+          isValidFarm(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'acres', 'tenure', 'irrigation', 'district', 'primaryCrop', 'updatedAt']);
+        allow delete: if isValidId(farmId) && isOwner(userId);
+      }
+
+      match /transactions/{txId} {
+        allow get: if isValidId(txId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(txId) && isOwner(userId) &&
+          incoming().keys().hasAll(['userId', 'kind', 'category', 'crop', 'amountPaise', 'dateLocal', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'kind', 'category', 'crop', 'amountPaise', 'dateLocal', 'note', 'createdAt', 'updatedAt']) &&
+          isValidTransaction(incoming(), userId);
+        allow update: if isValidId(txId) && isOwner(userId) &&
+          isValidTransaction(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['kind', 'category', 'crop', 'amountPaise', 'dateLocal', 'note', 'updatedAt']);
+        allow delete: if isValidId(txId) && isOwner(userId);
+      }
+
+      match /activities/{activityId} {
+        allow get: if isValidId(activityId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(activityId) && isOwner(userId) &&
+          incoming().keys().hasAll(['userId', 'farmName', 'title', 'dateLocal', 'done', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'farmName', 'title', 'dateLocal', 'done', 'notes', 'createdAt', 'updatedAt']) &&
+          isValidActivity(incoming(), userId);
+        allow update: if isValidId(activityId) && isOwner(userId) &&
+          isValidActivity(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['farmName', 'title', 'dateLocal', 'done', 'notes', 'updatedAt']);
+        allow delete: if isValidId(activityId) && isOwner(userId);
+      }
+
+      match /checklists/{schemeId} {
+        allow get: if isValidId(schemeId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(schemeId) && isOwner(userId) &&
+          incoming().keys().hasAll(['userId', 'schemeId', 'readyCount', 'totalCount', 'readyKeys', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'schemeId', 'readyCount', 'totalCount', 'readyKeys', 'createdAt', 'updatedAt']) &&
+          isValidChecklist(incoming(), userId);
+        allow update: if isValidId(schemeId) && isOwner(userId) &&
+          isValidChecklist(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().schemeId == existing().schemeId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['readyCount', 'totalCount', 'readyKeys', 'updatedAt']);
+        allow delete: if isValidId(schemeId) && isOwner(userId);
+      }
+    }
+
+    match /listings/{listingId} {
+      allow get: if isValidId(listingId) && isSignedIn() && (
+        existing().status == 'ACTIVE' || existing().userId == request.auth.uid || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.status == 'ACTIVE' || resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create: if isValidId(listingId) && isSignedIn() &&
+        incoming().keys().hasAll(['userId', 'sellerName', 'type', 'title', 'quantity', 'unit', 'pricePaise', 'district', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'sellerName', 'type', 'title', 'quantity', 'unit', 'pricePaise', 'district', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().status in ['ACTIVE', 'PAUSED'] &&
+        isValidListing(incoming(), request.auth.uid);
+      allow update: if isValidId(listingId) && isSignedIn() && (
+        (
+          existing().userId == request.auth.uid &&
+          isValidListing(incoming(), existing().userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          existing().status != 'HIDDEN' &&
+          incoming().status in ['ACTIVE', 'PAUSED', 'SOLD'] &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'quantity', 'unit', 'pricePaise', 'district', 'status', 'updatedAt'])
+        ) || (
+          isAdmin() &&
+          isValidListing(incoming(), existing().userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        )
+      );
+      allow delete: if isValidId(listingId) && isSignedIn() && (
+        existing().userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && isSignedIn() && (
+        existing().reporterUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.reporterUid == request.auth.uid || isAdmin()
+      );
+      allow create: if isValidId(reportId) && isSignedIn() &&
+        incoming().keys().hasAll(['reporterUid', 'targetType', 'targetId', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['reporterUid', 'targetType', 'targetId', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().status == 'OPEN' &&
+        isValidReport(incoming(), request.auth.uid);
+      allow update: if isValidId(reportId) && isAdmin() &&
+        isValidReport(incoming(), existing().reporterUid) &&
+        incoming().reporterUid == existing().reporterUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if false;
+    }
+  }
+}

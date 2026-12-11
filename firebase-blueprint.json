@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile for Thulir.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "role": { "type": "string", "enum": ["FARMER", "MENTOR", "BUYER", "SHOP"] },
+        "locale": { "type": "string", "enum": ["ta", "en"] },
+        "district": { "type": "string", "description": "Tamil Nadu district" },
+        "village": { "type": "string", "description": "Village or town name" },
+        "contactConsent": { "type": "boolean" },
+        "onboardingComplete": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "role", "locale", "district", "contactConsent", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "FarmRecord": {
+      "title": "FarmRecord",
+      "description": "Private farmer land workspace.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "acres": { "type": "number" },
+        "tenure": { "type": "string" },
+        "irrigation": { "type": "string" },
+        "district": { "type": "string" },
+        "primaryCrop": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "acres", "tenure", "irrigation", "district", "primaryCrop", "createdAt", "updatedAt"]
+    },
+    "FinanceTransaction": {
+      "title": "FinanceTransaction",
+      "description": "Private income or expense ledger entry stored in integer paise.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["INCOME", "EXPENSE"] },
+        "category": { "type": "string" },
+        "crop": { "type": "string" },
+        "amountPaise": { "type": "integer" },
+        "dateLocal": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "kind", "category", "crop", "amountPaise", "dateLocal", "createdAt", "updatedAt"]
+    },
+    "FarmActivity": {
+      "title": "FarmActivity",
+      "description": "Private seasonal farm activity task.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "farmName": { "type": "string" },
+        "title": { "type": "string" },
+        "dateLocal": { "type": "string" },
+        "done": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "farmName", "title", "dateLocal", "done", "createdAt", "updatedAt"]
+    },
+    "SchemeChecklist": {
+      "title": "SchemeChecklist",
+      "description": "Document readiness checklist state without sensitive document uploads.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schemeId": { "type": "string" },
+        "readyCount": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "readyKeys": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schemeId", "readyCount", "totalCount", "readyKeys", "createdAt", "updatedAt"]
+    },
+    "MarketplaceListing": {
+      "title": "MarketplaceListing",
+      "description": "Direct agricultural marketplace listing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "type": { "type": "string", "enum": ["PRODUCE", "SEED", "CATTLE", "EQUIPMENT"] },
+        "title": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "pricePaise": { "type": "integer" },
+        "district": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "SOLD", "HIDDEN"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sellerName", "type", "title", "quantity", "unit", "pricePaise", "district", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User submitted abuse or safety report.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile."
+    },
+    "/users/{userId}/farms/{farmId}": {
+      "schema": { "$ref": "#/entities/FarmRecord" },
+      "description": "Owner-only farm workspaces."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/FinanceTransaction" },
+      "description": "Owner-only private financial ledger entries in integer paise."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/FarmActivity" },
+      "description": "Owner-only seasonal farm activities."
+    },
+    "/users/{userId}/checklists/{schemeId}": {
+      "schema": { "$ref": "#/entities/SchemeChecklist" },
+      "description": "Owner-only scheme document readiness checklists."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/MarketplaceListing" },
+      "description": "Direct marketplace listings readable when active and writable only by owner or admin."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Safety and moderation reports."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Thulir",
+  "description": "Tamil Nadu farmer assistance and direct agricultural marketplace featuring government schemes, local input price comparison, peer-to-peer trade, community mentors, farm planning, mandi finance, and bilingual Thulir AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

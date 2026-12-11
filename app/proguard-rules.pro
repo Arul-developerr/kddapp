@@ -1,0 +1,2 @@
+-keep class com.example.data.remote.** { *; }
+-keep class com.example.domain.model.** { *; }

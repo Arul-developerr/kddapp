@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Thulir" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#062419</item>
+        <item name="android:navigationBarColor">#062419</item>
+        <item name="android:windowBackground">#062419</item>
+    </style>
+</resources>
